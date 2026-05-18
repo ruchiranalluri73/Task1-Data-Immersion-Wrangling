@@ -1,0 +1,30 @@
+Column Name,Data Type,Description,Business Relevance,Example Value,Notes
+Row ID,Integer,Unique sequential row number,Internal record identifier,1,Auto-incremented index
+Order ID,String,Unique identifier for each order,Links all items in one order,CA-2016-152156,Format: XX-YYYY-NNNNNN
+Order Date,Date,Date when order was placed,Used for time-series and trend analysis,11/8/2016,Converted to datetime in cleaning
+Ship Date,Date,Date when order was shipped,Used to calculate shipping duration,11/11/2016,Converted to datetime in cleaning
+Ship Mode,String,Shipping method chosen by customer,Affects delivery speed and cost,Second Class,"Values: Same Day, First Class, Second Class, Standard Class"
+Customer ID,String,Unique identifier for each customer,Customer tracking and segmentation,CG-12520,Format: XX-NNNNN
+Customer Name,String,Full name of the customer,Customer identification,Claire Gute,Title-cased during cleaning
+Segment,String,Business segment of the customer,Customer segmentation and targeting,Consumer,"Values: Consumer, Corporate, Home Office"
+Country,String,Country of the order,Geographic analysis,United States,All records are United States
+City,String,City of delivery address,Regional performance analysis,Henderson,Title-cased during cleaning
+State,String,State of delivery address,State-level performance analysis,Kentucky,Title-cased during cleaning
+Postal Code,String,Postal/ZIP code of delivery address,Location mapping and logistics,42420,Converted to string to preserve leading zeros
+Region,String,Geographic region of the order,Regional sales comparison,South,"Values: East, West, Central, South"
+Product ID,String,Unique identifier for each product,Product tracking and catalog management,FUR-BO-10001798,Format: CAT-SUB-NNNNNNN
+Category,String,High-level product category,Category-level sales and profit analysis,Furniture,"Values: Furniture, Office Supplies, Technology"
+Sub-Category,String,Detailed product sub-category,Sub-category performance analysis,Bookcases,"17 sub-categories e.g. Chairs, Phones, Binders"
+Product Name,String,Full name of the product,Product-level analysis and inventory,Bush Somerset Collection Bookcase,Title-cased during cleaning
+Sales,Float,Revenue generated from the order (USD),Primary revenue metric,261.96,Rounded to 2 decimals; outliers flagged
+Quantity,Integer,Number of units ordered,Inventory and demand analysis,2,Range: 1-14
+Discount,Float,Discount applied to the order (0 to 1),Pricing and margin impact analysis,0.0,0 = no discount; 0.8 = 80% discount
+Profit,Float,Profit earned from the order (USD),Profitability analysis,41.91,Can be negative (loss); rounded to 2 decimals
+Shipping_Duration_Days,Integer,Number of days from order to shipment,Logistics and delivery efficiency,3,ENGINEERED: Ship Date - Order Date
+Order_Year,Integer,Year the order was placed,Year-over-year trend analysis,2016,ENGINEERED: Extracted from Order Date
+Order_Month,Integer,Month number the order was placed,Monthly seasonality analysis,11,ENGINEERED: Extracted from Order Date (1-12)
+Order_Month_Name,String,Month name the order was placed,Readable monthly reporting,November,ENGINEERED: Extracted from Order Date
+Profit_Margin_%,Float,Profit as a percentage of Sales,Profitability ratio by product/segment,16.01,ENGINEERED: (Profit / Sales) * 100
+Sales_Category,String,Sales amount bucketed into tiers,Quick segmentation of order sizes,Medium,"ENGINEERED: Low(<50), Medium(50-500), High(>500)"
+Sales_Outlier_Flag,String,Flags unusually high sales values,Identifies exceptional or bulk orders,No,ENGINEERED: Yes if Sales > 498.93 (IQR method)
+Is_Loss,String,Flags orders where profit is negative,Identifies loss-making transactions,No,ENGINEERED: Yes if Profit < 0
